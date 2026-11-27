@@ -35,13 +35,13 @@ All runtime data (the collection CSV and its backups) lives under a single direc
 
 Locally this defaults to `./data` in the repo. **In production, `DATA_DIR` must point at a mounted persistent volume** (e.g. `/data`), otherwise the collection is lost on every redeploy/restart. See `lib/paths.ts` for details.
 
-## Deployment (Coolify)
+## Deployment
 
-This app is designed to run on [Coolify](https://coolify.io/):
+Every push to `main` builds a Docker image (`Dockerfile`, Next.js standalone output) with GitHub Actions and pushes it to `ghcr.io/thelordduck/mtg-library`. The server runs it with Podman and picks up new images automatically (`podman auto-update`).
 
 1. Set the `DATA_DIR` environment variable (e.g. `/data`).
-2. Add a persistent storage volume mounted at that same path.
-3. Deploy — the app builds and runs with `pnpm build` / `pnpm start`.
+2. Mount a persistent volume at that same path, writable by the container user (`node`, uid 1000).
+3. The app listens on port 3000.
 
 ## Scripts
 
